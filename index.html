@@ -1,0 +1,605 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Hey Cutiepie 💕</title>
+<link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@700&family=Nunito:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    font-family: 'Nunito', sans-serif;
+    background: #1a0015;
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    overflow: hidden;
+  }
+
+  /* ── Floating hearts background ── */
+  .hearts-bg {
+    position: fixed;
+    top: 0; left: 0;
+    width: 100%; height: 100%;
+    pointer-events: none;
+    z-index: 0;
+    overflow: hidden;
+  }
+  .heart-float {
+    position: absolute;
+    font-size: 1rem;
+    animation: floatUp linear infinite;
+    opacity: 0;
+  }
+  @keyframes floatUp {
+    0%   { transform: translateY(100vh) scale(0.5); opacity: 0; }
+    10%  { opacity: 0.4; }
+    90%  { opacity: 0.2; }
+    100% { transform: translateY(-10vh) scale(1.2); opacity: 0; }
+  }
+
+  /* ── Screen base ── */
+  .screen {
+    display: none;
+    width: 100%;
+    max-width: 420px;
+    min-height: 100vh;
+    position: relative;
+    z-index: 1;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 40px 24px;
+    animation: fadeInUp 0.6s ease;
+  }
+  .screen.active { display: flex; }
+
+  @keyframes fadeInUp {
+    from { opacity: 0; transform: translateY(30px); }
+    to   { opacity: 1; transform: translateY(0); }
+  }
+
+  /* ══════════════ SCREEN 1 ══════════════ */
+  #screen1 { background: radial-gradient(ellipse at 50% 40%, #3d0030 0%, #1a0015 70%); }
+
+  .glow-circle {
+    width: 200px; height: 200px;
+    background: radial-gradient(circle, rgba(255,100,160,0.25) 0%, transparent 70%);
+    border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    margin-bottom: 10px;
+    position: relative;
+  }
+  .glow-circle::before {
+    content: '';
+    position: absolute;
+    width: 180px; height: 180px;
+    border-radius: 50%;
+    border: 1px solid rgba(255,100,160,0.3);
+    animation: pulse 2s ease-in-out infinite;
+  }
+  @keyframes pulse {
+    0%, 100% { transform: scale(1);   opacity: 0.5; }
+    50%       { transform: scale(1.1); opacity: 1;   }
+  }
+
+  .cute-char {
+    font-size: 90px;
+    animation: bounce 1.5s ease-in-out infinite;
+    filter: drop-shadow(0 0 20px rgba(255,150,200,0.5));
+  }
+  @keyframes bounce {
+    0%, 100% { transform: translateY(0);    }
+    50%       { transform: translateY(-10px); }
+  }
+
+  .title-script {
+    font-family: 'Dancing Script', cursive;
+    font-size: 3rem;
+    color: #ff5fa0;
+    text-shadow: 0 0 20px rgba(255,95,160,0.8), 0 0 40px rgba(255,95,160,0.4);
+    margin-bottom: 12px;
+    text-align: center;
+  }
+
+  .subtitle {
+    color: rgba(255,255,255,0.85);
+    font-size: 1rem;
+    text-align: center;
+    margin-bottom: 32px;
+    font-weight: 600;
+  }
+
+  .btn-pink {
+    background: linear-gradient(135deg, #ff5fa0, #ff3d85);
+    color: white;
+    border: none;
+    border-radius: 50px;
+    padding: 16px 48px;
+    font-size: 1rem;
+    font-family: 'Nunito', sans-serif;
+    font-weight: 700;
+    cursor: pointer;
+    box-shadow: 0 4px 25px rgba(255,80,150,0.6), 0 0 40px rgba(255,80,150,0.2);
+    transition: all 0.2s;
+    letter-spacing: 0.5px;
+  }
+  .btn-pink:hover  { transform: scale(1.05); box-shadow: 0 6px 35px rgba(255,80,150,0.8); }
+  .btn-pink:active { transform: scale(0.97); }
+
+  /* ══════════════ SCREEN 2 ══════════════ */
+  #screen2 { background: radial-gradient(ellipse at 50% 50%, #2a0020 0%, #0e0008 80%); }
+
+  .measure-card {
+    background: rgba(255,255,255,0.07);
+    backdrop-filter: blur(10px);
+    border: 1px solid rgba(255,100,160,0.2);
+    border-radius: 24px;
+    padding: 40px 32px;
+    width: 100%;
+    text-align: center;
+  }
+
+  .measure-label {
+    color: rgba(255,255,255,0.8);
+    font-size: 1rem;
+    margin-bottom: 16px;
+    font-weight: 600;
+  }
+
+  .percent-text {
+    font-family: 'Dancing Script', cursive;
+    font-size: 4.5rem;
+    color: #ff5fa0;
+    text-shadow: 0 0 30px rgba(255,95,160,0.9);
+    margin-bottom: 20px;
+    display: block;
+  }
+
+  .progress-bar-bg {
+    background: rgba(255,255,255,0.15);
+    border-radius: 50px;
+    height: 12px;
+    width: 100%;
+    overflow: hidden;
+    margin-bottom: 32px;
+  }
+  .progress-bar-fill {
+    height: 100%;
+    border-radius: 50px;
+    background: linear-gradient(90deg, #ff5fa0, #ff9dd0);
+    width: 0%;
+    transition: width 2s cubic-bezier(0.4, 0, 0.2, 1);
+    box-shadow: 0 0 12px rgba(255,95,160,0.8);
+  }
+
+  /* ══════════════ SCREEN 3 ══════════════ */
+  #screen3 {
+    background: radial-gradient(ellipse at 50% 20%, #3d0030 0%, #1a0015 60%);
+    justify-content: flex-start;
+    padding-top: 60px;
+    overflow-y: auto;
+  }
+
+  .heart-top {
+    font-size: 2rem;
+    margin-bottom: 16px;
+    animation: heartbeat 1.2s ease-in-out infinite;
+  }
+  @keyframes heartbeat {
+    0%, 100% { transform: scale(1);   }
+    50%       { transform: scale(1.2); }
+  }
+
+  .reveal-title {
+    font-family: 'Dancing Script', cursive;
+    font-size: 2.6rem;
+    color: #ff5fa0;
+    text-shadow: 0 0 20px rgba(255,95,160,0.8);
+    text-align: center;
+    margin-bottom: 28px;
+    line-height: 1.2;
+  }
+
+  /* ── Reveal card: HIDDEN state (default) ── */
+  .reveal-card {
+    background: rgba(255,255,255,0.07);
+    border: 1px dashed rgba(255,100,160,0.35);
+    border-radius: 16px;
+    padding: 18px 20px;
+    width: 100%;
+    margin-bottom: 12px;
+    font-size: 0.95rem;
+    text-align: center;
+    cursor: pointer;
+    transition: background 0.35s, border-color 0.35s, transform 0.35s, box-shadow 0.35s;
+    position: relative;
+    overflow: hidden;
+    /* message text invisible until tapped */
+    color: transparent;
+    user-select: none;
+    min-height: 58px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  /* Lock label shown before tap */
+  .reveal-card .lock-label {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: rgba(255,170,210,0.75);
+    font-size: 0.88rem;
+    font-weight: 700;
+    letter-spacing: 0.8px;
+    pointer-events: none;
+    transition: opacity 0.3s;
+    gap: 6px;
+  }
+
+  /* Shimmer sweep on hidden card */
+  .reveal-card .shimmer {
+    position: absolute;
+    top: 0; left: -120%;
+    width: 60%; height: 100%;
+    background: linear-gradient(90deg, transparent, rgba(255,255,255,0.07), transparent);
+    animation: shimmer 2.5s ease-in-out infinite;
+    pointer-events: none;
+  }
+  @keyframes shimmer {
+    0%   { left: -120%; }
+    100% { left: 220%;  }
+  }
+
+  /* ── Reveal card: TAPPED / revealed state ── */
+  .reveal-card.tapped {
+    background: rgba(255,80,150,0.18);
+    border: 1px solid rgba(255,80,150,0.55);
+    color: rgba(255,255,255,0.93);
+    transform: scale(1.02);
+    box-shadow: 0 4px 22px rgba(255,80,150,0.35);
+    cursor: default;
+    animation: revealPop 0.45s cubic-bezier(0.34,1.56,0.64,1);
+  }
+  .reveal-card.tapped .lock-label { opacity: 0; pointer-events: none; }
+  .reveal-card.tapped .shimmer    { display: none; }
+
+  @keyframes revealPop {
+    0%   { transform: scale(0.94); }
+    60%  { transform: scale(1.06); }
+    100% { transform: scale(1.02); }
+  }
+
+  /* ══════════════ SCREEN 4 ══════════════ */
+  #screen4 { padding: 0; align-items: stretch; justify-content: flex-start; overflow-y: auto; }
+
+  .note-top {
+    background: #1a0015;
+    padding: 40px 24px 30px;
+    text-align: center;
+    width: 100%;
+    flex-shrink: 0;
+  }
+
+  .note-title {
+    font-family: 'Dancing Script', cursive;
+    font-size: 2.4rem;
+    color: white;
+    text-shadow: 0 2px 10px rgba(0,0,0,0.5);
+  }
+
+  .note-bottom {
+    background: #ffb6c1;
+    flex: 1;
+    padding: 32px 24px 44px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    min-height: 60vh;
+  }
+
+  .note-sticker {
+    width: 100px; height: 100px;
+    background: white;
+    border-radius: 12px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 3.5rem;
+    margin-bottom: 24px;
+    box-shadow: 0 4px 20px rgba(0,0,0,0.15);
+    animation: stickerWiggle 2.5s ease-in-out infinite;
+  }
+  @keyframes stickerWiggle {
+    0%, 100% { transform: rotate(-3deg); }
+    50%       { transform: rotate(3deg);  }
+  }
+
+  /* ── Typewriter text container ── */
+  .note-text {
+    color: #5a1a2a;
+    font-size: 0.97rem;
+    line-height: 1.9;
+    text-align: left;
+    font-weight: 600;
+    width: 100%;
+    min-height: 130px;
+    white-space: pre-wrap;
+    word-break: break-word;
+  }
+
+  /* blinking cursor */
+  .cursor {
+    display: inline-block;
+    width: 2px;
+    height: 1em;
+    background: #c0304a;
+    margin-left: 1px;
+    vertical-align: text-bottom;
+    animation: blink 0.7s step-end infinite;
+  }
+  @keyframes blink {
+    0%, 100% { opacity: 1; }
+    50%       { opacity: 0; }
+  }
+
+  .restart-btn {
+    margin-top: 28px;
+    background: white;
+    color: #ff5fa0;
+    border: none;
+    border-radius: 50px;
+    padding: 14px 40px;
+    font-size: 0.95rem;
+    font-family: 'Nunito', sans-serif;
+    font-weight: 700;
+    cursor: pointer;
+    box-shadow: 0 4px 20px rgba(0,0,0,0.1);
+    transition: transform 0.2s, opacity 0.6s ease;
+    opacity: 0;
+    pointer-events: none;
+  }
+  .restart-btn.visible {
+    opacity: 1;
+    pointer-events: auto;
+  }
+  .restart-btn:hover { transform: scale(1.04); }
+
+  /* ── Sparkle ── */
+  .sparkle {
+    position: fixed;
+    pointer-events: none;
+    font-size: 1.3rem;
+    z-index: 999;
+    animation: sparkleAnim 0.85s ease-out forwards;
+  }
+  @keyframes sparkleAnim {
+    0%   { transform: scale(0) translateY(0);    opacity: 1; }
+    100% { transform: scale(1.6) translateY(-65px); opacity: 0; }
+  }
+</style>
+</head>
+<body>
+
+<!-- Floating hearts -->
+<div class="hearts-bg" id="heartsBg"></div>
+
+<!-- ══ SCREEN 1: Landing ══ -->
+<div class="screen active" id="screen1">
+  <div class="glow-circle">
+    <div class="cute-char">🐣</div>
+  </div>
+  <div class="title-script">Hey cutiepie</div>
+  <div class="subtitle">Do you even know how cute you are?</div>
+  <button class="btn-pink" onclick="goToScreen2()">let's check 🤭 🤩</button>
+</div>
+
+<!-- ══ SCREEN 2: Measuring ══ -->
+<div class="screen" id="screen2">
+  <div class="measure-card">
+    <div class="measure-label">Measuring your cuteness... ⏳</div>
+    <span class="percent-text" id="percentText">0%</span>
+    <div class="progress-bar-bg">
+      <div class="progress-bar-fill" id="progressFill"></div>
+    </div>
+    <button class="btn-pink" id="continueBtn" onclick="goToScreen3()" style="opacity:0;transition:opacity 0.5s;">Continue →</button>
+  </div>
+</div>
+
+<!-- ══ SCREEN 3: Tap to Reveal ══ -->
+<div class="screen" id="screen3">
+  <div class="heart-top">🩷</div>
+  <div class="reveal-title">Tap each one to reveal</div>
+
+  <div class="reveal-card" onclick="tapCard(this)">
+    <span class="lock-label">🔒 Tap to reveal</span>
+    <div class="shimmer"></div>
+    I'm sorry if I annoyed you even a little 😞 🤩
+  </div>
+
+  <div class="reveal-card" onclick="tapCard(this)">
+    <span class="lock-label">🔒 Tap to reveal</span>
+    <div class="shimmer"></div>
+    I'm really, really sorry if I disturbed you 🤯
+  </div>
+
+  <div class="reveal-card" onclick="tapCard(this)">
+    <span class="lock-label">🔒 Tap to reveal</span>
+    <div class="shimmer"></div>
+    If I had to choose a song to describe you, it would be 'Taaron Se' 🌸 ✨
+  </div>
+
+  <div class="reveal-card" onclick="tapCard(this)">
+    <span class="lock-label">🔒 Tap to reveal</span>
+    <div class="shimmer"></div>
+    You're honestly the cutest person I've ever seen 💕
+  </div>
+
+  <div class="reveal-card" onclick="tapCard(this)">
+    <span class="lock-label">🔒 Tap to reveal</span>
+    <div class="shimmer"></div>
+    The way you exist is just so precious 🥺💖
+  </div>
+
+  <br>
+  <button class="btn-pink" onclick="goToScreen4()">See more →</button>
+</div>
+
+<!-- ══ SCREEN 4: Little Note ══ -->
+<div class="screen" id="screen4">
+  <div class="note-top">
+    <div class="note-title">A little note for you</div>
+  </div>
+  <div class="note-bottom">
+    <div class="note-sticker">😿</div>
+    <div class="note-text" id="noteText"></div>
+    <button class="restart-btn" id="restartBtn" onclick="restart()">Start over 🔄</button>
+  </div>
+</div>
+
+<script>
+  /* ── Floating hearts ── */
+  const heartsBg   = document.getElementById('heartsBg');
+  const heartEmojis = ['💕','💗','💖','🩷','💓','✨','🌸'];
+  for (let i = 0; i < 18; i++) {
+    const h = document.createElement('div');
+    h.className = 'heart-float';
+    h.textContent = heartEmojis[Math.floor(Math.random() * heartEmojis.length)];
+    h.style.left            = Math.random() * 100 + '%';
+    h.style.animationDuration = (5 + Math.random() * 8) + 's';
+    h.style.animationDelay    = (Math.random() * 8) + 's';
+    h.style.fontSize          = (0.8 + Math.random() * 1.2) + 'rem';
+    heartsBg.appendChild(h);
+  }
+
+  /* ── Screen navigation ── */
+  function showScreen(id) {
+    document.querySelectorAll('.screen').forEach(s => s.classList.remove('active'));
+    document.getElementById(id).classList.add('active');
+    window.scrollTo(0, 0);
+  }
+
+  /* ── Screen 2 ── */
+  function goToScreen2() {
+    showScreen('screen2');
+    startProgress();
+  }
+
+  function startProgress() {
+    const fill = document.getElementById('progressFill');
+    const text = document.getElementById('percentText');
+    const btn  = document.getElementById('continueBtn');
+    let current = 0;
+    const target = 72;
+    const iv = setInterval(() => {
+      if (current >= target) { clearInterval(iv); btn.style.opacity = '1'; return; }
+      current++;
+      fill.style.width     = current + '%';
+      text.textContent      = current + '%';
+    }, 28);
+  }
+
+  /* ── Screen 3 ── */
+  function goToScreen3() { showScreen('screen3'); }
+
+  function tapCard(el) {
+    if (el.classList.contains('tapped')) return;
+    el.classList.add('tapped');
+    spawnSparkles(el);
+  }
+
+  function spawnSparkles(el) {
+    const rect   = el.getBoundingClientRect();
+    const emojis = ['✨','💕','🌸','💖','⭐','🩷'];
+    for (let i = 0; i < 6; i++) {
+      const s = document.createElement('div');
+      s.className   = 'sparkle';
+      s.textContent = emojis[Math.floor(Math.random() * emojis.length)];
+      s.style.left  = (rect.left + Math.random() * rect.width)  + 'px';
+      s.style.top   = (rect.top  + Math.random() * rect.height) + 'px';
+      document.body.appendChild(s);
+      setTimeout(() => s.remove(), 950);
+    }
+  }
+
+  /* ── Screen 4: typewriter ── */
+  function goToScreen4() {
+    showScreen('screen4');
+    startTypewriter();
+  }
+
+  /* Full note text — \n becomes new line */
+  const noteContent =
+    "I'm really sorry, my love. 🥺\n" +
+    "I accidentally upset the most precious\n" +
+    "and adorable person in my life — you. 🤯\n\n" +
+    "Please forgive me if I hurt you or\n" +
+    "wasted even a little of your precious time.\n" +
+    "I promise I didn't mean to. 😊 🩷\n\n" +
+    "You are literally the cutest, most wonderful\n" +
+    "person and you deserve only good things. 💖✨";
+
+  let typeTimer = null;
+
+  function startTypewriter() {
+    const noteEl     = document.getElementById('noteText');
+    const restartBtn = document.getElementById('restartBtn');
+
+    // reset
+    noteEl.textContent = '';
+    restartBtn.classList.remove('visible');
+
+    // create blinking cursor span
+    const cursorEl = document.createElement('span');
+    cursorEl.className = 'cursor';
+    noteEl.appendChild(cursorEl);
+
+    if (typeTimer) clearInterval(typeTimer);
+
+    let i = 0;
+    typeTimer = setInterval(() => {
+      if (i >= noteContent.length) {
+        clearInterval(typeTimer);
+        setTimeout(() => {
+          cursorEl.style.display = 'none';
+          restartBtn.classList.add('visible');
+        }, 700);
+        return;
+      }
+      const ch = noteContent[i];
+      // insert text node before cursor
+      if (ch === '\n') {
+        noteEl.insertBefore(document.createElement('br'), cursorEl);
+      } else {
+        noteEl.insertBefore(document.createTextNode(ch), cursorEl);
+      }
+      i++;
+    }, 40);
+  }
+
+  /* ── Restart ── */
+  function restart() {
+    if (typeTimer) clearInterval(typeTimer);
+
+    // reset screen 2
+    document.getElementById('progressFill').style.width  = '0%';
+    document.getElementById('percentText').textContent   = '0%';
+    document.getElementById('continueBtn').style.opacity = '0';
+
+    // reset screen 3 cards
+    document.querySelectorAll('.reveal-card').forEach(c => c.classList.remove('tapped'));
+
+    // reset screen 4
+    const noteEl     = document.getElementById('noteText');
+    const restartBtn = document.getElementById('restartBtn');
+    noteEl.textContent = '';
+    restartBtn.classList.remove('visible');
+
+    showScreen('screen1');
+  }
+</script>
+</body>
+</html>
